@@ -4,6 +4,18 @@ All notable changes to the Sticky Boards project will be documented in this file
 
 ---
 
+## [3.2.1] - 2026-12-22
+
+### RU
+- **Исправлено**: при одновременной правке одной карточки или одного стикера терялась работа одного из двоих. Теперь правки разных полей (название, код, цвет, место) сохраняются обе; если двое меняют одно и то же поле, остаётся последняя правка
+- **Исправлено**: отмена возвращает только свои изменения и не стирает то, что тем временем поменял другой
+
+### EN
+- **Fixed**: when two people edited one card or one sticker at the same time, the work of one of them was lost. Edits of different fields (title, code, color, place) are now both kept; if both change the same field, the last edit stays
+- **Fixed**: undo takes back only your own changes and no longer erases what someone else changed in the meantime
+
+---
+
 ## [3.2.0] - 2026-12-22
 
 ### RU

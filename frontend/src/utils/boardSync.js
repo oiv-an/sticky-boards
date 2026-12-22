@@ -21,9 +21,18 @@ const stamp = (e) => `${e.version}:${e.versionNonce}`;
  * scene.elements(): all elements that can be saved, deleted ones included
  * scene.files(): images used on the board, by file id
  * scene.receive(elements, files): merges the server copy into the screen
+ * scene.changed(element), optional: names of the fields edited here, the server writes only them
+ * scene.saved(elements), optional: the server has accepted these elements
  * Saving and polling run in one loop, one request at a time, so they never race each other.
  */
-export function startBoardSync({ path, scene, board, readOnly, onBoard, onState }) {
+export function startBoardSync({
+    path,
+    scene,
+    board,
+    readOnly,
+    onBoard,
+    onState,
+}) {
     let revision = board.revision;
     let title = null;
     let dirty = false;
@@ -61,7 +70,9 @@ export function startBoardSync({ path, scene, board, readOnly, onBoard, onState 
         // Excalidraw mutates elements in place, so remember what exactly is being sent
         const sent = elements.map((e) => [e.id, stamp(e)]);
         const body = JSON.stringify({
-            elements,
+            elements: scene.changed
+                ? elements.map((e) => ({ ...e, changed: scene.changed(e) }))
+                : elements,
             files,
             ...(newTitle !== null && { title: newTitle }),
         });
@@ -72,6 +83,7 @@ export function startBoardSync({ path, scene, board, readOnly, onBoard, onState 
                 keepalive,
             });
             sent.forEach(([id, value]) => known.set(id, value));
+            scene.saved?.(elements);
             Object.keys(files).forEach((id) => knownFiles.add(id));
             if (title === newTitle) title = null;
             // Someone else saved in between: keep the old revision, polling will load their changes

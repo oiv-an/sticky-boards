@@ -15,6 +15,8 @@ final class Scene
     private const TYPES = ['rectangle', 'ellipse', 'diamond', 'text', 'arrow', 'line', 'freedraw', 'image', 'frame', 'embeddable'];
     private const MAX_ELEMENTS = 5000;
     private const TOMBSTONE_MS = 86_400_000;
+    /** Never taken from the `changed` list of the board page */
+    private const SERVICE_FIELDS = ['id', 'type', 'index', 'version', 'versionNonce', 'updated', 'customData'];
     private const INDEX_DIGITS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 
     /** @var array<string, array<string, mixed>> */
@@ -91,7 +93,11 @@ final class Scene
     }
 
     /**
-     * Applies elements sent by the board page. The winner is chosen by the same rule as
+     * Applies elements sent by the board page.
+     *
+     * Stickers and charts come with `changed`, the names of the fields edited on that page: only these
+     * are written over the current element, so simultaneous edits of different fields are all kept.
+     * Without `changed` (drawings) the whole element wins or loses by the same rule as
      * Excalidraw's reconcileElements: higher version, then lower versionNonce.
      */
     public function mergeFromBrowser(array $incoming, string $kind = Drawing::KIND_DRAWING): void
@@ -100,7 +106,23 @@ final class Scene
             if (!$this->isValid($element, $kind)) {
                 throw new \InvalidArgumentException('Invalid element');
             }
+            $changed = $kind === Drawing::KIND_DRAWING ? null : $element['changed'] ?? null;
+            unset($element['changed']);
             $current = $this->elements['id:' . $element['id']] ?? null;
+            if ($current && is_array($changed)) {
+                $fields = array_diff(array_filter($changed, is_string(...)), self::SERVICE_FIELDS);
+                // array_replace keeps the key order of $current, so the strict comparison sees only values
+                $merged = array_replace($current, array_intersect_key($element, array_flip($fields)));
+                if ($merged === $current) {
+                    continue;
+                }
+                // Always a new stamp: the result may differ from what any of the pages has
+                $merged['version'] = max($current['version'], $element['version']) + 1;
+                $merged['versionNonce'] = random_int(1, 2_147_483_647);
+                $merged['updated'] = (int) (microtime(true) * 1000);
+                $this->store($merged, 'user');
+                continue;
+            }
             if ($current) {
                 $order = $element['version'] <=> $current['version'];
                 if ($order < 0 || ($order === 0 && $element['versionNonce'] >= $current['versionNonce'])) {
