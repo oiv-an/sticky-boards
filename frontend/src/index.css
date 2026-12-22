@@ -1,0 +1,734 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: #1e1e1e;
+    background: #fff;
+    font-family: system-ui, sans-serif;
+}
+
+.home {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 20px;
+    line-height: 1.5;
+}
+
+.home h2 {
+    margin: 28px 0 8px;
+    font-size: 16px;
+}
+
+.home-connect {
+    margin-top: 28px;
+    padding: 20px;
+    border: 1px solid #dee2e6;
+    border-radius: 16px;
+}
+
+.home-connect h2 {
+    margin: 0 0 14px;
+    font-size: 20px;
+}
+
+.home-connect h3 {
+    margin: 18px 0 6px;
+    font-size: 15px;
+}
+
+.home-picture {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #f8f9fa radial-gradient(#ced4da 1px, transparent 1px) 0 0 / 20px
+        20px;
+    border-radius: 12px;
+}
+
+.home-demo {
+    display: block;
+    border-radius: 12px;
+    transition: box-shadow 0.2s;
+}
+
+.home-demo:hover,
+.home-demo:focus-visible {
+    box-shadow: 0 8px 24px -6px rgba(30, 35, 60, 0.35);
+}
+
+.home-drawing {
+    box-sizing: border-box;
+    margin-top: 28px;
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 16px;
+}
+
+.home-copy {
+    display: flex;
+    gap: 8px;
+}
+
+.home-copy code {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    overflow-x: auto;
+    white-space: nowrap;
+    background: #f1f3f5;
+    border-radius: 8px;
+}
+
+.home button,
+.board-message button,
+.board-banner button {
+    padding: 8px 14px;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    background: #fff;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+}
+
+.home .home-create {
+    margin-top: 32px;
+    color: #fff;
+    background: #1971c2;
+    border-color: #1971c2;
+}
+
+.home-note {
+    color: #495057;
+    font-size: 14px;
+}
+
+.board {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+}
+
+.board-canvas {
+    flex: 1;
+    min-height: 0;
+}
+
+.board-banner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    background: #ffec99;
+}
+
+.board-title {
+    width: 200px;
+    height: 36px;
+    padding: 0 10px;
+    font: inherit;
+    font-size: 14px;
+    color: inherit;
+    background: var(--island-bg-color, #fff);
+    border: 1px solid transparent;
+    border-radius: 8px;
+}
+
+.board-status {
+    align-self: center;
+    padding: 4px 10px;
+    font-size: 13px;
+    color: #c92a2a;
+    background: #ffe3e3;
+    border-radius: 8px;
+}
+
+/* Drawing board on a phone: Excalidraw switches to its mobile layout by itself */
+.board .excalidraw .board-menu-title {
+    display: none;
+}
+
+.board .excalidraw--mobile .board-menu-title {
+    display: block;
+    height: auto;
+    padding: 0;
+}
+
+.excalidraw--mobile .board-menu-title .board-title {
+    width: 100%;
+    max-width: none;
+    font-size: 16px;
+    font-weight: 600;
+    border-color: #ced4da;
+}
+
+.excalidraw--mobile .App-toolbar-container .board-status {
+    position: absolute;
+    top: 4rem;
+    left: 0;
+}
+
+/* 11 buttons, 11 gaps of 2px, a divider and the padding fit the width of any phone */
+.board .excalidraw--mobile .App-toolbar--mobile {
+    --tool-size: min(2.25rem, calc((100vw - 44px) / 11));
+}
+
+.board .excalidraw--mobile .App-toolbar--mobile .Stack_horizontal {
+    gap: 2px;
+}
+
+.board .excalidraw--mobile .App-toolbar--mobile .ToolIcon__icon,
+.board
+    .excalidraw--mobile
+    .App-toolbar--mobile
+    .App-toolbar__extra-tools-trigger {
+    width: var(--tool-size);
+    min-width: 0;
+    height: var(--tool-size);
+    padding: 0;
+}
+
+.board-message {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+/* Sticker board */
+.sticker-header {
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 12px;
+    font-size: 14px;
+    background: #fff;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12);
+}
+
+.sticker-header .board-title {
+    font-weight: 600;
+}
+
+.sticker-header .board-title:hover,
+.sticker-header .board-title:focus {
+    border-color: #ced4da;
+}
+
+.sticker-spacer {
+    flex: 1;
+}
+
+.sticker-header button,
+.sticker-header select,
+.sticker-search,
+.sticker-zoom button,
+.selection-bar > button {
+    height: 36px;
+    padding: 0 12px;
+    font: inherit;
+    font-size: 14px;
+    color: inherit;
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+}
+
+.sticker-header button,
+.sticker-header select,
+.sticker-zoom button,
+.selection-bar > button {
+    cursor: pointer;
+}
+
+.sticker-header button:hover,
+.sticker-zoom button:hover,
+.selection-bar > button:hover {
+    background: #f1f3f5;
+}
+
+.sticker-search {
+    width: 160px;
+}
+
+.sticker-canvas {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    background-color: #f7f7fa;
+    background-image: radial-gradient(circle, #d5d8e2 1px, transparent 1.5px);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.sticker-world {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    transform-origin: 0 0;
+}
+
+.sticker-links {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.sticker {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 18px 14px;
+    cursor: grab;
+    background-image: linear-gradient(
+        170deg,
+        rgba(255, 255, 255, 0.38),
+        rgba(255, 255, 255, 0) 55%
+    );
+    border-radius: 14px;
+    box-shadow:
+        0 1px 2px rgba(30, 35, 60, 0.1),
+        0 8px 20px -6px rgba(30, 35, 60, 0.2);
+    transition:
+        opacity 0.2s,
+        box-shadow 0.2s;
+    animation: sticker-in 0.18s ease-out;
+}
+
+@keyframes sticker-in {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sticker {
+        animation: none;
+    }
+}
+
+.sticker:hover {
+    z-index: 4;
+    box-shadow:
+        0 2px 4px rgba(30, 35, 60, 0.1),
+        0 14px 30px -8px rgba(30, 35, 60, 0.32);
+}
+
+.sticker.main::before {
+    position: absolute;
+    inset: 0 18px auto;
+    height: 5px;
+    content: "";
+    background: var(--tag);
+    border-radius: 0 0 5px 5px;
+}
+
+.sticker.main .sticker-text {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.sticker.selected {
+    z-index: 2;
+    outline: 2px solid #4c6ef5;
+    outline-offset: 3px;
+}
+
+.sticker.dimmed {
+    opacity: 0.25;
+}
+
+.sticker.picking {
+    z-index: 5;
+}
+
+.sticker-text {
+    flex: 1 0 auto;
+    width: 100%;
+    min-height: 60px;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    font: inherit;
+    font-size: 15px;
+    line-height: 1.45;
+    color: inherit;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    cursor: text;
+    resize: none;
+    background: transparent;
+    border: 0;
+    outline: 0;
+}
+
+.sticker-heading {
+    margin-bottom: 6px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.sticker-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 0;
+    font: inherit;
+    font-size: 12px;
+    color: inherit;
+    cursor: pointer;
+    background: none;
+    border: 0;
+}
+
+.sticker-tags.empty {
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+.sticker:hover .sticker-tags.empty,
+.sticker.selected .sticker-tags.empty {
+    opacity: 0.5;
+}
+
+.sticker-tags-input {
+    width: 100%;
+    padding: 4px 8px;
+    font: inherit;
+    font-size: 12px;
+    color: inherit;
+    background: rgba(255, 255, 255, 0.55);
+    border: 0;
+    border-radius: 8px;
+    outline: 0;
+}
+
+.chip {
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+    max-width: 100%;
+    padding: 2px 9px;
+    overflow-wrap: anywhere;
+    color: #343a40;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 99px;
+}
+
+.chip::before {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    content: "";
+    background: var(--tag);
+    border-radius: 50%;
+}
+
+.chip.main {
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1.5px var(--tag);
+}
+
+.sticker-actions {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    padding-bottom: 8px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+.sticker-actions > div {
+    display: flex;
+    padding: 3px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(30, 35, 60, 0.2);
+}
+
+.sticker:hover .sticker-actions,
+.sticker.selected .sticker-actions,
+.sticker.picking .sticker-actions {
+    pointer-events: auto;
+    opacity: 1;
+}
+
+.sticker-actions button {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 28px;
+    padding: 0;
+    color: #495057;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    border-radius: 7px;
+}
+
+.sticker-actions button:hover {
+    background: #edf0f7;
+}
+
+.sticker-resize {
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    width: 14px;
+    height: 14px;
+    cursor: nwse-resize;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    border-radius: 0 0 9px;
+    opacity: 0;
+}
+
+.sticker:hover .sticker-resize,
+.sticker.selected .sticker-resize {
+    opacity: 0.3;
+}
+
+.palette {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: repeat(7, 26px);
+    gap: 6px;
+    padding: 10px;
+    cursor: default;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.palette button {
+    height: 26px;
+    padding: 0;
+    cursor: pointer;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 50%;
+}
+
+.palette button:hover {
+    transform: scale(1.12);
+}
+
+.palette input {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 26px;
+    padding: 0;
+    cursor: pointer;
+    background: none;
+    border: 0;
+}
+
+.sticker-lasso {
+    position: absolute;
+    pointer-events: none;
+    background: rgba(33, 150, 243, 0.1);
+    border: 2px dashed #2196f3;
+}
+
+.sticker-colors,
+.selection-bar,
+.sticker-zoom {
+    position: fixed;
+    z-index: 10;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 8px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+.sticker-colors {
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.sticker-colors button {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    font-size: 20px;
+    color: rgba(0, 0, 0, 0.55);
+    cursor: pointer;
+    border: 0;
+    border-radius: 9px;
+    transition: transform 0.15s;
+}
+
+.sticker-colors button:hover {
+    transform: translateY(-4px);
+}
+
+.selection-bar {
+    bottom: 88px;
+    left: 50%;
+    max-width: calc(100vw - 24px);
+    font-size: 14px;
+    transform: translateX(-50%);
+}
+
+.selection-bar .palette {
+    top: auto;
+    bottom: calc(100% + 6px);
+}
+
+.sticker-zoom {
+    right: 20px;
+    bottom: 20px;
+    gap: 4px;
+}
+
+.sticker-minimap {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 10;
+    width: 160px;
+    height: 110px;
+    padding: 6px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.sticker-minimap-screen {
+    fill: rgba(33, 150, 243, 0.08);
+    stroke: #2196f3;
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+}
+
+.home-kinds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+@media (max-width: 760px) {
+    .sticker-minimap,
+    .sticker-zoom {
+        display: none;
+    }
+
+    .sticker-colors {
+        gap: 5px;
+    }
+
+    .sticker-colors button {
+        width: 34px;
+        height: 34px;
+    }
+
+    .selection-bar {
+        flex-wrap: wrap;
+        width: calc(100vw - 24px);
+    }
+}
+
+.sticker-canvas.view,
+.sticker-canvas.view .sticker,
+.sticker-canvas.view .sticker-text,
+.sticker-canvas.view .sticker-tags {
+    cursor: grab;
+}
+
+.sticker-header .icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    padding: 0;
+}
+
+.sticker-header .primary {
+    color: #fff;
+    background: #4c6ef5;
+    border-color: #4c6ef5;
+}
+
+.sticker-header .primary:hover {
+    background: #3b5bdb;
+}
+
+.board-title.view {
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+    max-width: 50vw;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.narrow {
+    display: none;
+}
+
+/* Phone: the header takes two rows, title with search and buttons */
+@media (max-width: 760px) {
+    .wide {
+        display: none;
+    }
+
+    .narrow {
+        display: inline;
+    }
+
+    .sticker-header {
+        gap: 4px 5px;
+        padding: 6px 8px;
+    }
+
+    .sticker-header .board-title {
+        flex: 1 1 0;
+        min-width: 100px;
+    }
+
+    .sticker-header .sticker-search {
+        width: 120px;
+    }
+
+    .sticker-header .sticker-spacer {
+        flex: 0 0 100%;
+        height: 0;
+    }
+
+    .sticker-header button,
+    .sticker-header select {
+        padding: 0 8px;
+        font-size: 13px;
+    }
+
+    .sticker-header select {
+        flex: 1 1 60px;
+        min-width: 0;
+    }
+
+    .sticker-header .icon {
+        width: 34px;
+        padding: 0;
+    }
+}

@@ -1,0 +1,29 @@
+.DS_Store
+
+# Secrets and private settings: the repository holds only paths and placeholders
+/.env.local
+/.env.local.php
+/.env.*.local
+/.ssh/
+/frontend/.env
+/config/secrets/prod/prod.decrypt.private.php
+/AI_INSTRUCTIONS.md
+
+# Dependencies and runtime files
+/vendor/
+/var/
+/node_modules/
+/frontend/node_modules/
+/deploy.zip
+/.idea/
+
+# Build output of the frontend (npm run build in frontend/)
+/public/index.html
+/public/assets/
+/public/.vite/
+/public/excalidraw/
+/public/bundles/
+
+# Server specific files
+/public/.user.ini
+/public/.well-known/

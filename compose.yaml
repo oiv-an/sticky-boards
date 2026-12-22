@@ -1,0 +1,40 @@
+# One command start: docker compose up -d --build, then open http://localhost:8000
+# Change the defaults by exporting the variables used below (APP_SECRET, DB_PASSWORD, PORT, ...).
+services:
+  app:
+    build: .
+    ports:
+      - "${PORT:-8000}:80"
+    environment:
+      APP_ENV: prod
+      APP_SECRET: ${APP_SECRET:-change-me-to-a-random-string}
+      DEFAULT_URI: ${DEFAULT_URI:-http://localhost:8000}
+      DATABASE_URL: mysql://sticky:${DB_PASSWORD:-sticky}@database:3306/sticky_boards?serverVersion=10.11.2-MariaDB&charset=utf8mb4
+      # Optional error reports to your own Telegram bot
+      TG_ERROR_BOT_TOKEN: ${TG_ERROR_BOT_TOKEN:-}
+      TG_ERROR_CHAT_ID: ${TG_ERROR_CHAT_ID:-}
+      TG_ERROR_THREAD_ID: ${TG_ERROR_THREAD_ID:-}
+      APP_NAME: ${APP_NAME:-sticky-boards}
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: unless-stopped
+
+  database:
+    image: mariadb:10.11
+    environment:
+      MARIADB_DATABASE: sticky_boards
+      MARIADB_USER: sticky
+      MARIADB_PASSWORD: ${DB_PASSWORD:-sticky}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - database_data:/var/lib/mysql
+    restart: unless-stopped
+
+volumes:
+  database_data:

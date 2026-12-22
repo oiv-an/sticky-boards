@@ -1,0 +1,34 @@
+# The home page is the React app, not Symfony
+DirectoryIndex index.html
+# Unknown addresses get the app's "not found" screen with a real 404 status
+ErrorDocument 404 /index.html
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # API requests go to Symfony (index.php)
+    RewriteCond %{REQUEST_URI} ^/api/ [OR]
+    RewriteCond %{REQUEST_URI} ^/_profiler/ [OR]
+    RewriteCond %{REQUEST_URI} ^/_wdt/
+    RewriteRule .? index.php [L]
+
+    # Existing files and directories are served as they are
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule .? - [L]
+
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule .? - [L]
+
+    # Pages of the React app
+    RewriteRule ^(demo|b/[^/]+|v/[^/]+)/?$ index.html [L]
+
+    # Nothing else exists
+    RewriteRule .? - [R=404,L]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    <IfModule mod_alias.c>
+        RedirectMatch 302 ^/$ /index.html
+    </IfModule>
+</IfModule>

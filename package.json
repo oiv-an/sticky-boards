@@ -1,0 +1,17 @@
+{
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "deploy": "node deploy-all.mjs",
+        "deploy:backend": "node deploy-backend.mjs",
+        "deploy:front": "cd frontend && npm run build && cd .. && node deploy-backend.mjs",
+        "rollback": "node rollback.mjs"
+    },
+    "devDependencies": {
+        "archiver": "8.0.0",
+        "node-ssh": "^14.0.0"
+    },
+    "overrides": {
+        "minimatch": "^11.0.5"
+    }
+}
