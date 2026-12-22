@@ -4,6 +4,8 @@
 
 An online whiteboard that AI agents and people edit together. An agent connects over MCP, draws a board and returns a link. You open the link in a browser, move and edit things. The agent reads your changes back and continues.
 
+**Try it:** https://sticky.ivol.pro shows live samples of everything the boards can do.
+
 There is no login. A board is opened by the long key in its link, and whoever has the link can edit the board.
 
 ## How it works
@@ -25,6 +27,7 @@ Any other MCP client that supports HTTP transport works the same way.
 
 - **Stickers.** Colored sticky notes with tags. A shared tag draws a line between stickers, `#tag` marks the main sticker of a topic, and the automatic layout builds a mind map around the central sticker.
 - **Drawing.** An [Excalidraw](https://github.com/excalidraw/excalidraw) canvas: shapes, text, arrows, frames, images.
+- **Charts.** A page of cards, each one an [ECharts](https://echarts.apache.org/) chart (the agent sends the option as JSON) or a [Mermaid](https://mermaid.js.org/) diagram (flowchart, sequence, gantt, ER and others, written as text). You edit the JSON or the text in the browser and see the result at once. A card can also hold live code: a [Three.js](https://threejs.org/) 3D scene or a [p5.js](https://p5js.org/) sketch written by the agent. The code runs in the viewer's browser inside an isolated frame with no access to the page and no network.
 
 Every board has two links: `/b/<key>` to edit and `/v/<view key>` to only watch it live.
 
@@ -34,8 +37,9 @@ Every board has two links: `/b/<key>` to edit and `/v/<view key>` to only watch 
 | ----------------------------------------------------------------------------- | ---------------------------------------------------- |
 | `create_sticker_board`, `add_stickers`, `update_stickers`, `arrange_stickers` | sticker boards                                       |
 | `create_board`, `add_elements`, `update_elements`                             | drawing boards                                       |
+| `create_chart_board`, `add_charts`, `update_charts`                           | chart boards                                         |
 | `get_board`                                                                   | board content, or only changes with `since_revision` |
-| `delete_elements`                                                             | removes stickers or elements                         |
+| `delete_elements`                                                             | removes stickers, elements or charts                 |
 | `get_view_link`                                                               | view-only link                                       |
 | `rename_board`, `delete_board`                                                | board itself                                         |
 
@@ -108,8 +112,12 @@ Error reports to Telegram are optional. To get them, create your own bot and set
 
 ## Tech
 
-PHP 8.4, Symfony 8, Doctrine ORM 3, MySQL/MariaDB, React 19, Vite, Excalidraw.
+PHP 8.4, Symfony 8, Doctrine ORM 3, MySQL/MariaDB, React 19, Vite, Excalidraw, ECharts, Mermaid, Three.js, p5.js.
 
 ## License
 
-Free for personal, non-commercial use. Commercial use requires a license from the author. See [LICENSE](LICENSE).
+Free for individuals, for any purpose, including earning money with it. Free for non-profit organizations and educational institutions.
+
+Use inside a commercial organization (a company or any other legal entity that works for profit) needs a license: 50 USD paid once in USDT (TRC20, BEP20 or TON) at https://sticky.ivol.pro/license. It is perpetual and gives the organization all rights to the code: use, modify, embed in its own products and services. The license is issued automatically after the payment. See [LICENSE](LICENSE).
+
+Third-party libraries keep their own licenses; p5.js is LGPL-2.1 and is shipped as a separate unmodified file.

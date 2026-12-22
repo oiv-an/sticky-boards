@@ -27,3 +27,12 @@
 # Server specific files
 /public/.user.ini
 /public/.well-known/
+
+# License shop of sticky.ivol.pro: deployed from this folder, never published
+/frontend/src/pages/LicensePage.jsx
+/migrations/Version20261222040000.php
+/src/Controller/LicenseController.php
+/src/Entity/LicenseOrder.php
+/src/Repository/LicenseOrderRepository.php
+/src/Service/PaymentChecker.php
+/src/Service/SaleNotifier.php

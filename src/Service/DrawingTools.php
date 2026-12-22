@@ -13,10 +13,17 @@ class DrawingTools
     public const INSTRUCTIONS = <<<'TXT'
         Shared online boards. You fill them with these tools, the user sees and edits the same board in a browser.
 
-        Two kinds of boards:
+        Three kinds of boards:
         - Sticker board (create_sticker_board, add_stickers, update_stickers, arrange_stickers): thinking in colored sticky notes. The default choice for ideas, brainstorming, plans, tasks, notes, breaking a topic down.
-        - Drawing board (create_board, add_elements, update_elements): shapes, arrows, freehand. Use it when the user asks for a drawing, diagram or scheme.
-        get_board, get_view_link, delete_elements, rename_board and delete_board work with both.
+        - Drawing board (create_board, add_elements, update_elements): shapes, arrows, freehand. Use it when the user asks for a free-form drawing or a scheme they will rearrange by hand.
+        - Chart board (create_chart_board, add_charts, update_charts): a page of cards, each one an ECharts chart, a Mermaid diagram, a live Three.js scene or a p5.js sketch. Use it for data (numbers, statistics, dashboards, comparisons), for diagrams written as text (flowchart, sequence, gantt, ER, class, state, mindmap, timeline), and whenever the user wants something beautiful, animated, 3D or generative: a picture, a scene, an illustration, a visual explanation.
+        get_board, get_view_link, delete_elements, rename_board and delete_board work with all of them.
+
+        Charts: type "echarts" takes `option`, the usual ECharts option object as plain JSON (no functions, use string templates like "{b}: {c}" for formatters). Give every chart a `title` field instead of option.title, add `tooltip: {}` so that values show on hover, and prefer one clear chart per card over one overloaded chart. Type "mermaid" takes `code`, the diagram text. The user sees the result at once and can edit the JSON or the text in the browser; get_board returns their version.
+        Live code: type "three" and type "p5" take `code`, JavaScript that runs in the viewer's browser inside an isolated frame of the card size. The network is blocked there: no fetch, no textures, models, fonts or scripts by URL, so build everything in code (geometry, procedural textures on a canvas, shaders, noise).
+        - "three": `code` is the body of an async function with three variables: THREE (the three.js module), OrbitControls, and container (an empty div filling the card). Create the renderer yourself, size it from container.clientWidth / clientHeight, append renderer.domElement to container, animate with renderer.setAnimationLoop, and update the size on window "resize". Do not write import statements.
+        - "p5": `code` is a normal global-mode sketch with setup() and draw(). Use createCanvas(windowWidth, windowHeight) and windowResized() so that it fills the card.
+        For one big picture make a single card with width 1200 and height 700. Aim high on looks: lighting, shadows, fog, color palettes, smooth motion, many instanced objects are all cheap here. An error in the code is shown to the user under the card, and you do not see it, so write code you are sure of and keep each card self-contained.
 
         Stickers: one short thought per sticker (1-3 sentences), color = meaning (for example yellow idea, green decision, red risk, blue fact), and keep the meaning the same across the board.
         Tags connect stickers: a line is drawn between stickers that share a tag. A tag with # marks the main sticker of a topic: "#auth" is linked to every sticker tagged "auth". To link topics to a central sticker, tag the center "#project" and the main sticker of each topic "#auth", "project": the center is placed in the middle with the topics on both sides. The lines show the hierarchy: thick from the center to the topics, thin dashed from a topic to its stickers, dotted for any other shared tag. Usually give each topic one main sticker and 2-6 ordinary ones, and add a second shared tag only for a real cross-topic link: many shared tags turn the board into a web of lines.
@@ -76,7 +83,33 @@ class DrawingTools
         $newSticker = ['type' => 'object', 'required' => ['text'], 'properties' => ['id' => ['type' => 'string', 'description' => 'Your own short id. Generated if omitted']] + $sticker];
         $stickerPatch = ['type' => 'object', 'required' => ['id'], 'properties' => ['id' => ['type' => 'string']] + $sticker];
 
+        $chart = [
+            'title' => ['type' => 'string', 'description' => 'Heading of the card'],
+            'option' => ['type' => 'object', 'description' => 'echarts only: ECharts option as plain JSON, no functions'],
+            'code' => ['type' => 'string', 'description' => 'mermaid: diagram text, for example "flowchart LR\n  a[Start] --> b[End]". three: body of an async function with THREE, OrbitControls and container. p5: global-mode sketch with setup() and draw()'],
+            'width' => ['type' => 'number', 'description' => 'Card width in pixels, 240-2400. Default 640'],
+            'height' => ['type' => 'number', 'description' => 'Chart height in pixels, 160-1600. Default 420'],
+        ];
+        $chartType = ['type' => 'string', 'enum' => ChartEditor::FORMATS];
+        $newChart = ['type' => 'object', 'required' => ['type'], 'properties' => [
+            'id' => ['type' => 'string', 'description' => 'Your own short id. Generated if omitted'],
+            'type' => $chartType,
+        ] + $chart];
+        $chartPatch = ['type' => 'object', 'required' => ['id'], 'properties' => ['id' => ['type' => 'string']] + $chart];
+
         return [
+            $this->tool('create_chart_board', 'Create chart board', 'Create a board of cards: charts (ECharts), text diagrams (Mermaid), live 3D scenes (Three.js) and generative sketches (p5.js). Returns the url to show to the user.', [
+                'title' => ['type' => 'string'],
+                'charts' => ['type' => 'array', 'items' => $newChart],
+            ], ['title']),
+            $this->tool('add_charts', 'Add charts', 'Add chart, diagram, Three.js or p5.js cards to a chart board, after the existing ones. All or nothing: on an error nothing is added.', [
+                'board' => $board,
+                'charts' => ['type' => 'array', 'items' => $newChart],
+            ], ['board', 'charts']),
+            $this->tool('update_charts', 'Change charts', 'Change title, option, code or size of chart cards. Send only the fields that change; option and code are replaced as a whole.', [
+                'board' => $board,
+                'charts' => ['type' => 'array', 'items' => $chartPatch],
+            ], ['board', 'charts']),
             $this->tool('create_sticker_board', 'Create sticker board', 'Create a board of colored sticky notes for thinking: ideas, plans, brainstorming. Returns the url to show to the user.', [
                 'title' => ['type' => 'string'],
                 'stickers' => ['type' => 'array', 'items' => $newSticker],
@@ -108,7 +141,7 @@ class DrawingTools
                 'board' => $board,
                 'elements' => ['type' => 'array', 'items' => $patch],
             ], ['board', 'elements']),
-            $this->tool('delete_elements', 'Delete elements', 'Delete elements by id together with their labels. Arrows attached to a deleted shape stay and become detached.', [
+            $this->tool('delete_elements', 'Delete elements', 'Delete elements, stickers or charts by id together with their labels. Arrows attached to a deleted shape stay and become detached.', [
                 'board' => $board,
                 'ids' => ['type' => 'array', 'items' => ['type' => 'string']],
             ], ['board', 'ids'], destructive: true),
@@ -134,6 +167,16 @@ class DrawingTools
         return match ($name) {
             'create_board' => $this->create($args, $baseUrl, $clientIp),
             'create_sticker_board' => $this->create($args, $baseUrl, $clientIp, Drawing::KIND_STICKERS),
+            'create_chart_board' => $this->create($args, $baseUrl, $clientIp, Drawing::KIND_CHART),
+            'add_charts' => $this->editCharts($args, static fn(ChartEditor $editor, array $items) => $editor->add($items)),
+            'update_charts' => $this->editCharts($args, static function (ChartEditor $editor, array $items) {
+                foreach ($items as $item) {
+                    if (!is_string($item['id'] ?? null)) {
+                        throw new \InvalidArgumentException('Every chart needs an id');
+                    }
+                    $editor->update($item['id'], $item);
+                }
+            }),
             'add_stickers' => $this->editStickers($args, static fn(StickerEditor $editor, array $items) => $editor->add($items)),
             'update_stickers' => $this->editStickers($args, static function (StickerEditor $editor, array $items) {
                 foreach ($items as $item) {
@@ -169,10 +212,18 @@ class DrawingTools
         $this->drawings->deleteExpired();
 
         $drawing = new Drawing($this->title($args), $kind);
-        $field = $drawing->isStickers() ? 'stickers' : 'elements';
+        $field = match ($kind) {
+            Drawing::KIND_STICKERS => 'stickers',
+            Drawing::KIND_CHART => 'charts',
+            default => 'elements',
+        };
         if (!empty($args[$field])) {
             $scene = new Scene([], $drawing->getRevision());
-            $editor = $drawing->isStickers() ? new StickerEditor($scene) : new SceneEditor($scene);
+            $editor = match ($kind) {
+                Drawing::KIND_STICKERS => new StickerEditor($scene),
+                Drawing::KIND_CHART => new ChartEditor($scene),
+                default => new SceneEditor($scene),
+            };
             $editor->add($this->items($args, $field));
             $drawing->setElements($scene->toArray());
         }
@@ -223,6 +274,14 @@ class DrawingTools
         return $this->changeScene($args, static fn(Scene $scene) => $change(new StickerEditor($scene), $items), Drawing::KIND_STICKERS);
     }
 
+    /** @param callable(ChartEditor, list<array<string, mixed>>): mixed $change */
+    private function editCharts(array $args, callable $change): array
+    {
+        $items = $this->items($args, 'charts');
+
+        return $this->changeScene($args, static fn(Scene $scene) => $change(new ChartEditor($scene), $items), Drawing::KIND_CHART);
+    }
+
     private function deleteElements(array $args): array
     {
         $ids = $args['ids'] ?? null;
@@ -230,10 +289,10 @@ class DrawingTools
             throw new \InvalidArgumentException('ids must be a non-empty list of strings');
         }
         $missing = [];
-        $result = $this->changeScene($args, static function (Scene $scene, bool $stickers) use ($ids, &$missing) {
+        $result = $this->changeScene($args, static function (Scene $scene, bool $plain) use ($ids, &$missing) {
             $editor = new SceneEditor($scene);
             foreach ($ids as $id) {
-                if (!($stickers ? $scene->remove($id) : $editor->delete($id))) {
+                if (!($plain ? $scene->remove($id) : $editor->delete($id))) {
                     $missing[] = $id;
                 }
             }
@@ -243,20 +302,22 @@ class DrawingTools
     }
 
     /**
-     * @param callable(Scene, bool): mixed $change
-     * @param string|null                  $kind   board kind the tool works with, null for both
+     * @param callable(Scene, bool): mixed $change the flag is true for boards without Excalidraw bindings (stickers, charts)
+     * @param string|null                  $kind   board kind the tool works with, null for all
      */
     private function changeScene(array $args, callable $change, ?string $kind = null): array
     {
         return $this->drawings->change($this->key($args), static function (Drawing $drawing) use ($change, $kind) {
             if ($kind !== null && $drawing->getKind() !== $kind) {
-                throw new \InvalidArgumentException($drawing->isStickers()
-                    ? 'This is a sticker board: use add_stickers / update_stickers'
-                    : 'This is a drawing board: use add_elements / update_elements');
+                throw new \InvalidArgumentException(match ($drawing->getKind()) {
+                    Drawing::KIND_STICKERS => 'This is a sticker board: use add_stickers / update_stickers',
+                    Drawing::KIND_CHART => 'This is a chart board: use add_charts / update_charts',
+                    default => 'This is a drawing board: use add_elements / update_elements',
+                });
             }
             $before = $drawing->getRevision();
             $scene = new Scene($drawing->getElements(), $before + 1);
-            $change($scene, $drawing->isStickers());
+            $change($scene, $drawing->getKind() !== Drawing::KIND_DRAWING);
             if ($scene->isChanged()) {
                 $elements = $scene->toArray();
                 if (strlen(json_encode($elements, JSON_THROW_ON_ERROR)) > self::MAX_SCENE_BYTES) {

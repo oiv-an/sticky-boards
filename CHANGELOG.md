@@ -4,6 +4,24 @@ All notable changes to the Sticky Boards project will be documented in this file
 
 ---
 
+## [3.2.0] - 2026-12-22
+
+### RU
+- **Добавлено**: третий вид досок, графики и диаграммы: карточки ECharts и Mermaid, исходник правится прямо в браузере. Инструменты `create_chart_board`, `add_charts`, `update_charts` (всего 15)
+- **Добавлено**: карточки с живым кодом Three.js и p5.js. Код работает в изолированном фрейме без доступа к странице и сети; карточка с бесконечным циклом останавливается, остальные перезапускаются
+- **Добавлено**: новая главная с живыми примерами всех возможностей
+- **Добавлено**: плашка «Сделано в Sticky Boards» под досками, открытыми по ссылке для просмотра
+- **Изменено**: условия лицензии: бесплатно частным лицам для любых целей, некоммерческим и учебным организациям; лицензия нужна только коммерческим организациям (50 USDT, https://sticky.ivol.pro/license)
+
+### EN
+- **Added**: a third kind of board, charts and diagrams: ECharts and Mermaid cards whose source is edited in the browser. Tools `create_chart_board`, `add_charts`, `update_charts` (15 in total)
+- **Added**: live code cards with Three.js and p5.js. The code runs in an isolated frame without access to the page or the network; a card with an endless loop is stopped, the others are restarted
+- **Added**: new home page with live samples of everything the boards can do
+- **Added**: a "made in Sticky Boards" strip under boards opened by the view link
+- **Changed**: license terms: free for individuals for any purpose, for non-profit and educational organizations; only commercial organizations need a license (50 USDT, https://sticky.ivol.pro/license)
+
+---
+
 ## [3.1.0] - 2026-12-22
 
 ### RU

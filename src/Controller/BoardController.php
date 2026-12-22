@@ -28,7 +28,11 @@ class BoardController
     #[Route('', name: 'board_create', methods: ['POST'])]
     public function create(Request $request, DrawingTools $tools): JsonResponse
     {
-        $tool = $request->query->get('kind') === Drawing::KIND_DRAWING ? 'create_board' : 'create_sticker_board';
+        $tool = match ($request->query->get('kind')) {
+            Drawing::KIND_DRAWING => 'create_board',
+            Drawing::KIND_CHART => 'create_chart_board',
+            default => 'create_sticker_board',
+        };
         try {
             $board = $tools->call($tool, ['title' => 'Untitled'], $request->getSchemeAndHttpHost(), $request->getClientIp() ?? '');
         } catch (\InvalidArgumentException $e) {
@@ -82,7 +86,7 @@ class BoardController
             $result = $this->drawings->change($key, function (Drawing $drawing) use ($elements, $files, $title) {
                 $before = $drawing->getRevision();
                 $scene = new Scene($drawing->getElements(), $before + 1);
-                $scene->mergeFromBrowser($elements, $drawing->isStickers());
+                $scene->mergeFromBrowser($elements, $drawing->getKind());
                 $changed = $scene->isChanged();
                 if ($changed) {
                     $list = $scene->toArray();

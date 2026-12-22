@@ -17,3 +17,10 @@ public/.well-known
 AI_INSTRUCTIONS.md
 deploy.zip
 **/.DS_Store
+frontend/src/pages/LicensePage.jsx
+migrations/Version20261222040000.php
+src/Controller/LicenseController.php
+src/Entity/LicenseOrder.php
+src/Repository/LicenseOrderRepository.php
+src/Service/PaymentChecker.php
+src/Service/SaleNotifier.php

@@ -2,26 +2,55 @@ Sticky Boards License
 
 Copyright (c) 2026 Ivan Olyanskiy. All rights reserved.
 
-1. Personal use is free
+1. Free for individuals, non-profit and educational organizations
 
-You may use, copy, run and modify this software free of charge for personal,
-non-commercial purposes: for yourself, for study, for research, for a hobby
-project, or inside a non-profit or educational organization.
+A private person may use, copy, run and modify this software free of charge
+for any purpose, including earning money with it: for yourself, for study, for
+a hobby, as a freelancer, or to build and sell something to other people.
+
+Non-profit organizations and educational institutions may use, copy, run and
+modify this software free of charge as well.
 
 You may share copies and your modified versions under the same terms, as long
 as this license text and the copyright notice stay with them.
 
-2. Commercial use needs a license
+2. Commercial organizations need a license
 
-Commercial use requires a separate paid license from the copyright holder.
-Commercial use means any use by or for a company or a business, any use that
-earns money directly or indirectly, and any offer of this software or of a
-service built on it to customers, whether paid or free.
+Use of this software by or inside a commercial organization requires a license
+from the copyright holder. A commercial organization is a company or any other
+legal entity that works for profit. Use inside it includes running the
+software or a service built on it for the organization's staff, work or
+customers.
 
-To get a commercial license, contact the copyright holder through the
-project's repository.
+A private person who works alone and is not acting on behalf of a commercial
+organization does not need a license.
 
-3. No warranty
+The license costs 50 USD, paid once in cryptocurrency (USDT) on the page
+
+    https://sticky.ivol.pro/license
+
+The license is issued automatically after the payment. The license page with
+its number and the payment transaction is the proof of the license.
+
+3. What the organization license gives
+
+The license is granted to one organization (the licensee) and is:
+
+- perpetual: it has no end date, no subscription and no further fees;
+- worldwide and non-exclusive;
+- complete: the licensee may use, copy, run, modify, embed and distribute this
+  software and works based on it, in source or compiled form, for any purpose,
+  including commercial products and services offered to customers, open or
+  closed source, without sharing changes and without mentioning the author.
+
+The license covers all versions of this software published before and after
+the purchase. It does not pass ownership of the copyright, and it does not
+make the licensee's customers licensees for their own separate use of this
+software outside the licensee's product or service.
+
+Payments are not refundable once the license has been issued.
+
+4. No warranty
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
@@ -30,7 +59,14 @@ COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-4. Third-party components
+5. Third-party components
 
-Libraries this software depends on (Symfony, Doctrine, React, Excalidraw and
-others) are distributed under their own licenses.
+Libraries this software depends on (Symfony, Doctrine, React, Excalidraw,
+ECharts, Mermaid, three.js, p5.js and others) are not part of this software
+and are distributed under their own licenses, for individuals and
+organizations alike. Neither section 1 nor the organization license changes
+their terms.
+
+p5.js is licensed under the GNU Lesser General Public License 2.1. It is
+shipped as a separate, unmodified file that may be replaced with another
+version of the library.

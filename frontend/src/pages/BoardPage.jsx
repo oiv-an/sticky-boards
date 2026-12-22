@@ -6,6 +6,21 @@ import { loadBoard } from "../utils/boardSync";
 
 // Excalidraw is heavy: sticker boards must not load it
 const DrawingBoard = lazy(() => import("../components/DrawingBoard"));
+const ChartBoard = lazy(() => import("../components/ChartBoard"));
+const BOARDS = { stickers: StickerBoard, chart: ChartBoard };
+
+/** Strip under a board opened by the view link: people who got the link learn where it was made. */
+const MadeHere = () => (
+    <footer className="made-here">
+        <span>Сделано в</span>
+        <a href="https://sticky.ivol.pro" target="_blank" rel="noopener">
+            Sticky Boards
+        </a>
+        <a href="https://t.me/olyanskiy_tech" target="_blank" rel="noopener">
+            Telegram-канал
+        </a>
+    </footer>
+);
 
 export default function BoardPage({ readOnly = false }) {
     const { boardKey } = useParams();
@@ -41,10 +56,18 @@ function BoardLoader({ path, readOnly }) {
         );
     }
     if (!board) return <Message>Загрузка…</Message>;
-    const Board = board.kind === "stickers" ? StickerBoard : DrawingBoard;
+    const Board = BOARDS[board.kind] ?? DrawingBoard;
+    const content = <Board path={path} board={board} readOnly={readOnly} />;
     return (
         <Suspense fallback={<Message>Загрузка…</Message>}>
-            <Board path={path} board={board} readOnly={readOnly} />
+            {readOnly ? (
+                <div className="view-page">
+                    {content}
+                    <MadeHere />
+                </div>
+            ) : (
+                content
+            )}
         </Suspense>
     );
 }

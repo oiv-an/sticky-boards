@@ -2,6 +2,8 @@
 
 namespace App\Service;
 
+use App\Entity\Drawing;
+
 /**
  * In-memory list of Excalidraw elements of one board.
  *
@@ -92,10 +94,10 @@ final class Scene
      * Applies elements sent by the board page. The winner is chosen by the same rule as
      * Excalidraw's reconcileElements: higher version, then lower versionNonce.
      */
-    public function mergeFromBrowser(array $incoming, bool $stickers = false): void
+    public function mergeFromBrowser(array $incoming, string $kind = Drawing::KIND_DRAWING): void
     {
         foreach ($incoming as $element) {
-            if (!$this->isValid($element, $stickers)) {
+            if (!$this->isValid($element, $kind)) {
                 throw new \InvalidArgumentException('Invalid element');
             }
             $current = $this->elements['id:' . $element['id']] ?? null;
@@ -175,6 +177,9 @@ final class Scene
 
     private function describeElement(array $e, ?array $label): array
     {
+        if ($e['type'] === 'chart') {
+            return $this->describeChart($e);
+        }
         $out = [
             'id' => $e['id'],
             'type' => empty($e['customData']['note']) ? $e['type'] : 'note',
@@ -210,6 +215,22 @@ final class Scene
         return array_filter($out, static fn(mixed $v) => $v !== null);
     }
 
+    /** A chart card under the names the chart tools accept. */
+    private function describeChart(array $e): array
+    {
+        $out = ['id' => $e['id'], 'type' => $e['format'], 'title' => $e['title'], 'width' => round($e['width']), 'height' => round($e['height'])];
+        if ($e['format'] !== ChartEditor::ECHARTS) {
+            return $out + ['code' => $e['source']];
+        }
+        // The user edits the option as text in the browser, so it may be broken at the moment
+        // Decoded into objects, not arrays: {} and [] must reach the agent as they are
+        $option = json_decode($e['source']);
+
+        return $out + ($option instanceof \stdClass
+            ? ['option' => $option]
+            : ['code' => $e['source'], 'error' => 'The option is not valid JSON right now: the user is editing it or left a mistake']);
+    }
+
     /** Styles under the names the tools accept; defaults are left out, get_board lists them. */
     private function describeStyle(array $e, ?array $label): array
     {
@@ -240,11 +261,17 @@ final class Scene
         $this->changed = true;
     }
 
-    private function isValid(mixed $e, bool $stickers): bool
+    private function isValid(mixed $e, string $kind): bool
     {
+        $stickers = $kind === Drawing::KIND_STICKERS;
+        $types = match ($kind) {
+            Drawing::KIND_STICKERS => ['sticker'],
+            Drawing::KIND_CHART => ['chart'],
+            default => self::TYPES,
+        };
         if (
             !is_array($e) || !is_string($e['id'] ?? null) || !preg_match('/^[\w:.-]{1,100}$/', $e['id'])
-            || !in_array($e['type'] ?? null, $stickers ? ['sticker'] : self::TYPES, true)
+            || !in_array($e['type'] ?? null, $types, true)
             || !is_int($e['version'] ?? null) || !is_int($e['versionNonce'] ?? null)
         ) {
             return false;
@@ -253,6 +280,11 @@ final class Scene
             if (!is_int($e[$field] ?? null) && !is_float($e[$field] ?? null)) {
                 return false;
             }
+        }
+        if ($kind === Drawing::KIND_CHART) {
+            return in_array($e['format'] ?? null, ChartEditor::FORMATS, true)
+                && is_string($e['title'] ?? null) && mb_strlen($e['title']) <= 255
+                && is_string($e['source'] ?? null) && strlen($e['source']) <= ChartEditor::MAX_SOURCE_BYTES;
         }
         if ($stickers) {
             return is_string($e['text'] ?? null) && mb_strlen($e['text']) <= 5000

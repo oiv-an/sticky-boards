@@ -117,6 +117,60 @@ body {
     min-height: 0;
 }
 
+/* View link: the board gives its last line of the screen to the "made here" strip */
+.view-page {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+}
+
+.view-page .board {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+}
+
+.made-here {
+    display: flex;
+    flex: none;
+    gap: 6px 14px;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
+    color: #868e96;
+    white-space: nowrap;
+    background: #fff;
+    border-top: 1px solid #e9ecef;
+}
+
+.made-here span {
+    margin-right: -9px;
+}
+
+.made-here a {
+    font-weight: 600;
+    color: #4263eb;
+    text-decoration: none;
+}
+
+.made-here a:hover {
+    text-decoration: underline;
+}
+
+/* Floating controls of the sticker board stay above the strip */
+.view-page .sticker-zoom,
+.view-page .sticker-minimap,
+.view-page .sticker-colors {
+    bottom: 56px;
+}
+
+.view-page .selection-bar {
+    bottom: 124px;
+}
+
 .board-banner {
     display: flex;
     flex-wrap: wrap;
@@ -627,6 +681,534 @@ body {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+}
+
+/* Home page: a dark showcase of live samples */
+.landing {
+    min-height: 100vh;
+    padding: 0 20px 48px;
+    line-height: 1.5;
+    color: #e7eaf6;
+    background:
+        radial-gradient(
+            900px 500px at 15% -10%,
+            rgba(92, 124, 250, 0.28),
+            transparent 70%
+        ),
+        radial-gradient(
+            800px 520px at 95% 8%,
+            rgba(190, 75, 219, 0.2),
+            transparent 70%
+        ),
+        #0a0c16;
+}
+
+.landing > * {
+    max-width: 1120px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.landing a {
+    color: #91a7ff;
+}
+
+.landing-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+    padding: 18px 0;
+    font-size: 14px;
+}
+
+.landing-top strong {
+    margin-right: auto;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+}
+
+.landing-top-note {
+    color: #8e95b3;
+}
+
+.landing .landing-buy,
+.landing .landing-cta {
+    display: inline-block;
+    padding: 9px 16px;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+    background: linear-gradient(135deg, #4c6ef5, #7950f2);
+    border-radius: 10px;
+}
+
+.landing-hero {
+    padding-top: 56px;
+    text-align: center;
+}
+
+.landing-hero h1 {
+    margin: 0;
+    font-size: clamp(36px, 7vw, 76px);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    background: linear-gradient(120deg, #fff 30%, #91a7ff 70%, #e599f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.landing-hero > p {
+    max-width: 680px;
+    margin: 22px auto 26px;
+    font-size: clamp(16px, 2vw, 19px);
+    color: #b4bad3;
+}
+
+.landing .landing-cta {
+    padding: 13px 24px;
+    font-size: 17px;
+    box-shadow: 0 10px 30px -8px rgba(92, 124, 250, 0.7);
+}
+
+.landing-live {
+    min-width: 0;
+    margin: 0;
+}
+
+.landing-live-view {
+    height: 380px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+}
+
+.landing-live.mermaid .landing-live-view {
+    padding: 16px;
+}
+
+.landing-live.three .landing-live-view,
+.landing-live.p5 .landing-live-view {
+    background: #05060c;
+}
+
+/* Scenes are drawn for a 1200x700 card */
+.landing-stage .landing-live-view {
+    height: auto;
+    aspect-ratio: 12 / 7;
+}
+
+.landing-hero .landing-stage {
+    margin-top: 44px;
+}
+
+.landing-strip .landing-live-view {
+    height: 320px;
+}
+
+.landing-live figcaption {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #8e95b3;
+    text-align: center;
+}
+
+.landing-uses {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 56px;
+}
+
+.landing-uses > div,
+.landing-connect {
+    padding: 22px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+}
+
+.landing-uses h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+}
+
+.landing-uses p {
+    margin: 0;
+    color: #b4bad3;
+}
+
+.landing-feature {
+    margin-top: 96px;
+}
+
+.landing-feature-head {
+    max-width: 720px;
+    margin-bottom: 28px;
+}
+
+.landing-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #bac8ff;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: rgba(92, 124, 250, 0.18);
+    border-radius: 999px;
+}
+
+.landing-feature h2,
+.landing-connect h2 {
+    margin: 12px 0 8px;
+    font-size: clamp(26px, 4vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.landing-feature-head p,
+.landing-connect > p {
+    margin: 0;
+    font-size: 17px;
+    color: #b4bad3;
+}
+
+.landing-pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.landing .landing-board {
+    display: block;
+    color: #8e95b3;
+    text-align: center;
+    text-decoration: none;
+}
+
+.landing-board .home-picture {
+    margin: 0 0 10px;
+    border: 0;
+    border-radius: 16px;
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+}
+
+.landing-board span {
+    font-size: 13px;
+}
+
+a.landing-board:hover span {
+    color: #91a7ff;
+}
+
+.landing-connect {
+    margin-top: 96px;
+    padding: 32px;
+    scroll-margin-top: 20px;
+}
+
+.landing-connect h2 {
+    margin-top: 0;
+}
+
+.landing-connect h3 {
+    margin: 22px 0 8px;
+    font-size: 15px;
+    color: #b4bad3;
+}
+
+.landing-copy {
+    display: flex;
+    gap: 8px;
+}
+
+.landing-copy code {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 14px;
+    overflow-x: auto;
+    color: #d0d7ff;
+    white-space: nowrap;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 10px;
+}
+
+.landing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.landing button {
+    padding: 10px 16px;
+    font: inherit;
+    color: #e7eaf6;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+}
+
+.landing button:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.landing-note {
+    margin: 22px 0 0;
+    font-size: 14px;
+    color: #8e95b3;
+}
+
+.landing .chart-error {
+    margin: 8px 0 0;
+    border-radius: 10px;
+}
+
+.landing-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    justify-content: center;
+    margin-top: 56px;
+    font-size: 14px;
+    color: #8e95b3;
+}
+
+@media (max-width: 640px) {
+    .landing-top-note {
+        order: 3;
+        width: 100%;
+    }
+
+    .landing-live-view,
+    .landing-strip .landing-live-view {
+        height: 300px;
+    }
+
+    .landing-feature,
+    .landing-connect {
+        margin-top: 64px;
+    }
+
+    .landing-connect {
+        padding: 20px;
+    }
+
+    .landing-copy {
+        flex-direction: column;
+    }
+}
+
+/* License: the line on top of the home page, the purchase form and the license itself */
+.home-license {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: #495057;
+    background: #f1f3f5;
+    border-radius: 10px;
+}
+
+.home-license a {
+    padding: 8px 14px;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+    background: #1971c2;
+    border-radius: 8px;
+}
+
+.license-terms {
+    padding-left: 20px;
+    line-height: 1.5;
+}
+
+.license-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 420px;
+    margin-top: 24px;
+}
+
+.license-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+}
+
+.license-form input,
+.license-form select {
+    height: 40px;
+    padding: 0 10px;
+    font: inherit;
+    color: inherit;
+    background: #fff;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+}
+
+.home .license-form .home-create {
+    margin-top: 8px;
+}
+
+.license-card {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 10px 20px;
+    margin: 24px 0;
+    padding: 20px;
+    border: 1px solid #dee2e6;
+    border-radius: 14px;
+}
+
+.license-card dt {
+    color: #495057;
+}
+
+.license-card dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Chart board: cards flow like text, each as wide as it asks for but never wider than the screen */
+.chart-list {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-content: flex-start;
+    min-height: 0;
+    padding: 16px;
+    overflow: auto;
+    background: #f7f7fa;
+}
+
+.chart-card {
+    display: flex;
+    flex-direction: column;
+    max-width: 100%;
+    padding: 12px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
+}
+
+.chart-card-head {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 36px;
+    margin-bottom: 8px;
+}
+
+.chart-card-head h2,
+.chart-card-title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    color: inherit;
+}
+
+.chart-card-title {
+    height: 36px;
+    padding: 0 8px;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 8px;
+}
+
+.chart-card-title:hover,
+.chart-card-title:focus {
+    border-color: #ced4da;
+}
+
+.chart-card-head button {
+    height: 32px;
+    padding: 0 10px;
+    font: inherit;
+    font-size: 13px;
+    color: inherit;
+    cursor: pointer;
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+}
+
+.chart-card-head button:hover,
+.chart-card-head button[aria-pressed="true"] {
+    background: #f1f3f5;
+}
+
+.chart-card-head .icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    padding: 0;
+}
+
+.chart-view {
+    width: 100%;
+    height: 100%;
+}
+
+.chart-view.mermaid {
+    display: grid;
+    place-items: center;
+    overflow: auto;
+}
+
+.chart-view.sandbox {
+    display: block;
+    border: 0;
+    border-radius: 8px;
+}
+
+.chart-view.mermaid svg {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.chart-error {
+    margin: 8px 0 0;
+    padding: 8px 10px;
+    overflow: auto;
+    max-height: 120px;
+    font-size: 12px;
+    color: #c92a2a;
+    white-space: pre-wrap;
+    background: #ffe3e3;
+    border-radius: 8px;
+}
+
+.chart-source {
+    width: 100%;
+    height: 260px;
+    margin-top: 8px;
+    padding: 10px;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.45;
+    color: inherit;
+    resize: vertical;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
 }
 
 @media (max-width: 760px) {

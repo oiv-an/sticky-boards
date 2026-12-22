@@ -21,6 +21,8 @@ class Drawing
 {
     public const KIND_DRAWING = 'drawing';
     public const KIND_STICKERS = 'stickers';
+    /** Cards with ECharts options and Mermaid diagrams */
+    public const KIND_CHART = 'chart';
 
     private const SHORT_DAYS = 7;
     private const LONG_DAYS = 30;
@@ -106,6 +108,11 @@ class Drawing
     public function isStickers(): bool
     {
         return $this->kind === self::KIND_STICKERS;
+    }
+
+    public function isChart(): bool
+    {
+        return $this->kind === self::KIND_CHART;
     }
 
     public function getTitle(): string
